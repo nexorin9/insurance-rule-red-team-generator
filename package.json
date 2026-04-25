@@ -1,0 +1,20 @@
+{
+  "name": "insurance-rule-red-team-generator",
+  "version": "1.0.0",
+  "description": "医保稽核规则反向测试用例生成器",
+  "main": "cli/index.ts",
+  "bin": {
+    "insurance-rule-red-team": "./cli/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node cli/index.ts",
+    "test": "echo No tests specified && exit 0"
+  },
+  "dependencies": {
+    "commander": "^11.0.0",
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.0",
+    "typescript": "^5.0.0"
+  }
+}

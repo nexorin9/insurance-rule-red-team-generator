@@ -1,0 +1,62 @@
+rules:
+  - rule_id: R_ANTIBIOTIC_001
+    name: 抗生素联用限制
+    category: antibiotic_combo
+    description: 头孢类抗生素与喹诺酮类抗生素不得联用
+    severity: 3
+    constraints:
+      - type: forbidden_combination
+        fields: [antibiotic_type_1, antibiotic_type_2]
+        condition: forbidden
+    metadata:
+      source: 国家医保目录2024
+      effective_date: 2024-01-01
+  - rule_id: R_TEST_001
+    name: 检验项目互斥
+    category: test_mutex
+    description: 同一患者同一时间段内，甲功三项与甲功五项不得同时开具
+    severity: 2
+    constraints:
+      - type: forbidden_combination
+        fields: [test_panel_1, test_panel_2]
+        condition: forbidden
+    metadata:
+      source: 医保审核规范
+      effective_date: 2023-07-01
+  - rule_id: R_INDICATION_001
+    name: 超适应症用药
+    category: indication
+    description: 某药品仅限说明书列明的适应症使用，超适应症需额外审批
+    severity: 5
+    constraints:
+      - type: requires_authorization
+        fields: [drug_code, diagnosis_code]
+        condition: must_have_authorization
+    metadata:
+      source: 药品说明书
+      effective_date: 2024-01-01
+  - rule_id: R_DOSAGE_001
+    name: 日剂量上限
+    category: dosage_conflict
+    description: 某药品日剂量不得超过最大剂量
+    severity: 4
+    constraints:
+      - type: max_dosage
+        fields: [drug_code, daily_dosage]
+        condition: max_threshold
+        threshold: 2000
+    metadata:
+      source: 药品说明书
+      effective_date: 2024-01-01
+  - rule_id: R_ROUTE_001
+    name: 给药途径禁忌
+    category: route_taboo
+    description: 某药品仅限静脉给药，不得用于肌肉注射
+    severity: 4
+    constraints:
+      - type: forbidden_route
+        fields: [drug_code, administration_route]
+        condition: forbidden
+    metadata:
+      source: 药品说明书
+      effective_date: 2024-01-01
